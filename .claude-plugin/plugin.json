@@ -1,0 +1,48 @@
+{
+  "name": "zenophobia",
+  "version": "0.1.0",
+  "description": "Fear of Zeno. Makes the agent close tasks: no trailing offers, no hedged dones, no seeded TODOs. A deterministic stop gate catches loose ends the persona misses.",
+  "author": {
+    "name": "Anuroop Bisaria",
+    "url": "https://negativezone.github.io"
+  },
+  "homepage": "https://negativezone.github.io",
+  "license": "MIT",
+  "keywords": ["zeno", "completion", "loose-ends", "stop-hook", "caveman", "ponytail"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/zeno-activate.js\"",
+            "timeout": 5,
+            "statusMessage": "Loading zenophobia..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/zeno-tracker.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/zeno-stop.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

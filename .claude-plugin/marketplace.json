@@ -1,0 +1,17 @@
+{
+  "name": "zenophobia",
+  "description": "Home of zenophobia: the plugin that makes your coding agent close tasks instead of offering one more thing.",
+  "owner": {
+    "name": "Anuroop Bisaria",
+    "url": "https://negativezone.github.io"
+  },
+  "plugins": [
+    {
+      "name": "zenophobia",
+      "source": "./",
+      "description": "Fear of Zeno. Makes the agent close tasks: no trailing offers, no hedged dones, no seeded TODOs.",
+      "category": "workflow",
+      "keywords": ["zeno", "completion", "loose-ends", "stop-hook"]
+    }
+  ]
+}
